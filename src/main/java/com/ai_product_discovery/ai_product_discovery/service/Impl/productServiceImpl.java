@@ -21,7 +21,7 @@ import java.util.List;
 public class productServiceImpl implements ProductService {
 
     private final ProductRepo productRepo;
-    private final ModelMapper modelMapper = new ModelMapper();
+    private final ModelMapper modelMapper;
     private final ProductIndexService productIndexService;
     private final PgVectorStore vectorStore;
     private final SwaggerIndexTransformer indexPageTransformer;
