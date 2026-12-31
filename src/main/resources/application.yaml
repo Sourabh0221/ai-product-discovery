@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: ai-product-discovery
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/discovery
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: postgres123
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  ai:
+    model:
+      audio:
+        speech: none
+        transcription: none
+      chat: none
+      image: none
+      moderation: none
+
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        dimensions: 768
+        schema-name: public
+        table-name: vector_store
+        max-document-batch-size: 10000
+
+    openai:
+      base-url: http://localhost:11434/v1
+      api-key: ollama
+      model: qwen3:4b
+      embedding:
+        model: nomic-embed-text
+        metadata-mode: None
+      chat:
+        options:
+          model: qwen2.5:0.5b
+          temperature: 0.7
+          top-p: 0.8
+        model: qwen2.5:0.5b
+    session:
+      repository:
+        jdbc:
+          initialize-schema: update
+
+logging:
+  level:
+    org.springframework.ai: DEBUG
+    org.springframework.ai.openai: DEBUG
+    org.springframework.web.reactive.function.client: DEBUG
+
+
+

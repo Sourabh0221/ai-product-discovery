@@ -1,0 +1,122 @@
+package com.ai_product_discovery.ai_product_discovery.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
+import java.util.List;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class ProductCreationRequest {
+
+    private String name;
+    private String brand;
+    private String category;
+    private String description;
+    private BigDecimal price;
+    private String currency;
+
+    private Processor processor;
+    private Memory memory;
+    private Storage storage;
+    private GraphicsCard graphicsCard;
+    private Motherboard motherboard;
+    private PowerSupply powerSupply;
+    private PcCase pcCase;
+    private Cooling cooling;
+    private List<String> ports;
+    private List<String> operatingSystems;
+    private String warranty;
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Processor {
+        private String brand;
+        private String model;
+        private Integer cores;
+        private Integer threads;
+        private BigDecimal baseClockGHz;
+        private BigDecimal boostClockGHz;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Memory {
+        private Integer capacityGb;
+        private String type;
+        private Integer speedMhz;
+        private Integer modules;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Storage {
+        private Integer capacityGb;
+        private String type;
+        private Integer count;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class GraphicsCard {
+        private String brand;
+        private String model;
+        private Integer vramGb;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Motherboard {
+        private String brand;
+        private String model;
+        private String chipset;
+        private String socket;
+        private String formFactor;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PowerSupply {
+        private Integer wattage;
+        private String certification;
+        private String modularity;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class PcCase {
+        private String brand;
+        private String model;
+        private String formFactor;
+        private List<String> rgbLighting;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class Cooling {
+        private String type;
+        private String brand;
+        private String model;
+    }
+}
