@@ -48,4 +48,10 @@ public class discoveryController {
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
+    @PostMapping("/createMany")
+    public ResponseEntity<List<ProductCreationResponse>> createListOfProducts(@RequestBody List<ProductCreationRequest> productCreationRequests)
+    {
+        return ResponseEntity.ok(productService.createProducts(productCreationRequests));
+    }
+
 }
