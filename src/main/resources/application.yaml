@@ -23,7 +23,6 @@ spring:
       audio:
         speech: none
         transcription: none
-      chat: none
       image: none
       moderation: none
 
