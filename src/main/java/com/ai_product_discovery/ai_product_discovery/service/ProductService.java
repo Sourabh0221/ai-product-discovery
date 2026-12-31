@@ -17,4 +17,6 @@ public interface ProductService {
     ProductCreationResponse getProductById(long productId);
 
     void deleteProductById(long productId);
+
+    List<ProductCreationResponse> createProducts(List<ProductCreationRequest> productCreationRequests);
 }

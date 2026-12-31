@@ -76,6 +76,14 @@ public class productServiceImpl implements ProductService {
         }
     }
 
+    @Override
+    @Transactional
+    public List<ProductCreationResponse> createProducts(List<ProductCreationRequest> productCreationRequests) {
+        return productCreationRequests.stream()
+                .map(this::createProduct)
+                .toList();
+    }
+
 
     private ProductCreationResponse toResponse(Product product) {
         ProductCreationResponse response = modelMapper.map(product, ProductCreationResponse.class);
