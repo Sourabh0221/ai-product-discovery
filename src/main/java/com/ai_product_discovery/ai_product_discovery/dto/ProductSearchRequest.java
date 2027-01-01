@@ -14,4 +14,5 @@ public class ProductSearchRequest {
     private String category;
     private String brand;
     private Double similarityThreshold;
+    private String sessionId;
 }
